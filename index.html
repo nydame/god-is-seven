@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Words of Jesus</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a2e;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+  </style>
+</head>
+<body>
+  <jesus-quote></jesus-quote>
+
+  <script>
+    class JesusQuote extends HTMLElement {
+      static quotes = [
+        { text: "I am the way, the truth, and the life. No one comes to the Father except through me.", ref: "John 14:6" },
+        { text: "For God so loved the world that He gave His only begotten Son, that whoever believes in Him should not perish but have everlasting life.", ref: "John 3:16" },
+        { text: "Come to me, all you who are weary and burdened, and I will give you rest.", ref: "Matthew 11:28" },
+        { text: "I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life.", ref: "John 8:12" },
+        { text: "Peace I leave with you; my peace I give you. I do not give to you as the world gives. Do not let your hearts be troubled and do not be afraid.", ref: "John 14:27" },
+        { text: "Love your enemies, do good to those who hate you, bless those who curse you, pray for those who mistreat you.", ref: "Luke 6:27-28" },
+        { text: "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you.", ref: "Matthew 7:7" },
+        { text: "I am the resurrection and the life. The one who believes in me will live, even though they die.", ref: "John 11:25" },
+        { text: "Let your light shine before others, that they may see your good deeds and glorify your Father in heaven.", ref: "Matthew 5:16" },
+        { text: "Do not judge, or you too will be judged. For in the same way you judge others, you will be judged.", ref: "Matthew 7:1-2" },
+        { text: "For what shall it profit a man, if he shall gain the whole world, and lose his own soul?", ref: "Mark 8:36" },
+        { text: "I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit; apart from me you can do nothing.", ref: "John 15:5" },
+        { text: "Blessed are the peacemakers, for they will be called children of God.", ref: "Matthew 5:9" },
+        { text: "With man this is impossible, but with God all things are possible.", ref: "Matthew 19:26" },
+        { text: "A new command I give you: Love one another. As I have loved you, so you must love one another.", ref: "John 13:34" },
+        { text: "The truth will set you free.", ref: "John 8:32" },
+        { text: "I have told you these things, so that in me you may have peace. In this world you will have trouble. But take heart! I have overcome the world.", ref: "John 16:33" },
+        { text: "Blessed are the pure in heart, for they will see God.", ref: "Matthew 5:8" },
+        { text: "Do not worry about tomorrow, for tomorrow will worry about itself. Each day has enough trouble of its own.", ref: "Matthew 6:34" },
+        { text: "I am the bread of life. Whoever comes to me will never go hungry, and whoever believes in me will never be thirsty.", ref: "John 6:35" },
+        { text: "For where two or three gather in my name, there am I with them.", ref: "Matthew 18:20" },
+        { text: "Father, forgive them, for they do not know what they are doing.", ref: "Luke 23:34" },
+        { text: "It is not the healthy who need a doctor, but the sick. I have not come to call the righteous, but sinners.", ref: "Mark 2:17" },
+        { text: "Heaven and earth will pass away, but my words will never pass away.", ref: "Matthew 24:35" },
+        { text: "Whoever wants to be my disciple must deny themselves and take up their cross and follow me.", ref: "Matthew 16:24" },
+        { text: "The Spirit of the Lord is on me, because he has anointed me to proclaim good news to the poor.", ref: "Luke 4:18" },
+        { text: "Behold, I stand at the door and knock. If anyone hears my voice and opens the door, I will come in to him and eat with him, and he with me.", ref: "Revelation 3:20" },
+        { text: "Let the little children come to me, and do not hinder them, for the kingdom of heaven belongs to such as these.", ref: "Matthew 19:14" },
+        { text: "I am the good shepherd. The good shepherd lays down his life for the sheep.", ref: "John 10:11" },
+        { text: "You are the salt of the earth. But if the salt loses its saltiness, how can it be made salty again?", ref: "Matthew 5:13" },
+        { text: "If you bring forth what is within you, what you bring forth will save you. If you do not bring forth what is within you, what you do not bring forth will destroy you.", ref: "Gospel of Thomas, Saying 70" },
+        { text: "Split a piece of wood; I am there. Lift up the stone, and you will find me there.", ref: "Gospel of Thomas, Saying 77" },
+        { text: "Know what is in front of your face, and what is hidden from you will be disclosed to you. For there is nothing hidden that will not be revealed.", ref: "Gospel of Thomas, Saying 5" },
+        { text: "Whoever has come to understand the world has found only a corpse, and whoever has found a corpse is superior to the world.", ref: "Gospel of Thomas, Saying 56" },
+        { text: "Let one who seeks not stop seeking until one finds. When one finds, one will be disturbed. When one is disturbed, one will marvel, and will reign over all.", ref: "Gospel of Thomas, Saying 2" },
+        { text: "The kingdom of the Father is spread out upon the earth, and people do not see it.", ref: "Gospel of Thomas, Saying 113" },
+        { text: "Be passersby.", ref: "Gospel of Thomas, Saying 42" },
+        { text: "When you make the two into one, and when you make the inner like the outer and the outer like the inner, and the upper like the lower, then you will enter the kingdom.", ref: "Gospel of Thomas, Saying 22" },
+        { text: "Whoever is near me is near the fire, and whoever is far from me is far from the kingdom.", ref: "Gospel of Thomas, Saying 82" },
+        { text: "The person old in days will not hesitate to ask a little child seven days old about the place of life, and that person will live.", ref: "Gospel of Thomas, Saying 4" },
+        { text: "Martha, Martha, you are worried and upset about many things, but few things are needed\u2014or indeed only one. Mary has chosen what is better, and it will not be taken away from her.", ref: "Luke 10:41-42" },
+      ];
+
+      constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+        this.lastIndex = -1;
+      }
+
+      connectedCallback() {
+        this.shadowRoot.innerHTML = `
+          <style>
+            :host {
+              display: block;
+              max-width: 640px;
+              margin: 2rem;
+            }
+
+            .card {
+              background: linear-gradient(135deg, #16213e, #0f3460);
+              border: 1px solid rgba(228, 197, 144, 0.2);
+              border-radius: 16px;
+              padding: 3rem 2.5rem;
+              text-align: center;
+              box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+              transition: opacity 0.4s ease;
+            }
+
+            .card.fade-out {
+              opacity: 0;
+            }
+
+            .cross {
+              font-size: 2rem;
+              color: #e4c590;
+              margin-bottom: 1.5rem;
+            }
+
+            .quote {
+              font-size: 1.35rem;
+              line-height: 1.8;
+              color: #eee;
+              font-style: italic;
+              margin: 0 0 1.5rem;
+            }
+
+            .quote::before { content: "\\201C"; }
+            .quote::after { content: "\\201D"; }
+
+            .reference {
+              font-size: 1rem;
+              color: #e4c590;
+              font-style: normal;
+              letter-spacing: 0.5px;
+            }
+
+            button {
+              margin-top: 2rem;
+              padding: 0.7rem 2rem;
+              font-family: Georgia, 'Times New Roman', serif;
+              font-size: 0.95rem;
+              color: #e4c590;
+              background: transparent;
+              border: 1px solid #e4c590;
+              border-radius: 8px;
+              cursor: pointer;
+              transition: background 0.25s, color 0.25s;
+            }
+
+            button:hover {
+              background: #e4c590;
+              color: #16213e;
+            }
+          </style>
+
+          <div class="card">
+            <div class="cross">\u2020</div>
+            <p class="quote"></p>
+            <p class="reference"></p>
+            <button>Another Word</button>
+          </div>
+        `;
+
+        this.cardEl = this.shadowRoot.querySelector(".card");
+        this.quoteEl = this.shadowRoot.querySelector(".quote");
+        this.refEl = this.shadowRoot.querySelector(".reference");
+        this.shadowRoot.querySelector("button").addEventListener("click", () => this.next());
+
+        this.showRandom();
+      }
+
+      showRandom() {
+        const quotes = JesusQuote.quotes;
+        let index;
+        do {
+          index = Math.floor(Math.random() * quotes.length);
+        } while (index === this.lastIndex && quotes.length > 1);
+        this.lastIndex = index;
+
+        const { text, ref } = quotes[index];
+        this.quoteEl.textContent = text;
+        this.refEl.textContent = `\u2014 ${ref}`;
+      }
+
+      next() {
+        this.cardEl.classList.add("fade-out");
+        setTimeout(() => {
+          this.showRandom();
+          this.cardEl.classList.remove("fade-out");
+        }, 400);
+      }
+    }
+
+    customElements.define("jesus-quote", JesusQuote);
+  </script>
+</body>
+</html>
